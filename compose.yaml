@@ -1,0 +1,19 @@
+services:
+  analysis:
+    hostname: localhos
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        COMPOSE_PROJECT_NAME: $COMPOSE_PROJECT_NAME
+        USER_NAME: ${USER_NAME:-dev-user}
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+      extra_hosts:
+        - host.docker.internal:host-gateway
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    working_dir: /home/${USER_NAME:-dev-user}/workspace/$COMPOSE_PROJECT_NAME
+    tty: true
+    volumes:
+      - .:/home/${USER_NAME:-dev-user}/workspace/$COMPOSE_PROJECT_NAME
